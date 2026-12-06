@@ -11,4 +11,12 @@ terraform {
 provider "aws" {
   region  = "ca-central-1"
   profile = "personal-login"
+
+  default_tags {
+    tags = {
+      Project   = "blog-events"
+      ManagedBy = "terraform"
+      Owner     = "lalit"
+    }
+  }
 }

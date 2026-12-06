@@ -4,6 +4,12 @@ resource "aws_sns_topic" "blog_events" {
 
 resource "aws_sqs_queue" "blog_events_queue" {
   name   = "blog-events-notify"
+  sqs_managed_sse_enabled = true
+
+  redrive_policy = jsonencode({
+    deadLetterTargetArn = aws_sqs_queue.notify_dlq.arn
+    maxReceiveCount     = 5
+  })
   
 }
 
@@ -40,4 +46,10 @@ data "aws_iam_policy_document" "sqs_policy" {
     }
 
   }
+}
+
+resource "aws_sqs_queue" "notify_dlq" {
+  name                      = "blog-events-notify-dlq"
+  message_retention_seconds = 1209600 # 14 days, the maximum
+  sqs_managed_sse_enabled   = true
 }
