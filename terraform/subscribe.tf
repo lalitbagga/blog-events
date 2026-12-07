@@ -148,8 +148,10 @@ resource "aws_lambda_function" "subscribe" {
   handler          = "handler.handler"
   filename         = data.archive_file.subscribe.output_path
   source_code_hash = data.archive_file.subscribe.output_base64sha256
-  timeout          = 10
-  memory_size      = 128
+  # 512 MB: Lambda CPU scales with memory, and importing boto3 on 128 MB took
+  # ~5 s on a cold start. A person is waiting on this one, so give it room.
+  timeout     = 15
+  memory_size = 512
 
   environment {
     variables = {
