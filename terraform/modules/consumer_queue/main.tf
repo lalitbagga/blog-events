@@ -66,3 +66,21 @@ resource "aws_cloudwatch_metric_alarm" "dlq_not_empty" {
   treat_missing_data  = "notBreaching"
   alarm_actions       = var.alarm_actions
 }
+
+# Fires when the oldest message has waited more than 5 minutes: the consumer is
+# down, stuck or too slow. The DLQ alarm only fires after 5 failed tries; this
+# one catches a backlog that is not failing, just not moving.
+resource "aws_cloudwatch_metric_alarm" "queue_old" {
+  alarm_name          = "blog-events-${var.name}-queue-old"
+  alarm_description   = "The oldest message in ${aws_sqs_queue.this.name} has waited over 5 minutes. Check the consumer Lambda and its event source mapping."
+  namespace           = "AWS/SQS"
+  metric_name         = "ApproximateAgeOfOldestMessage"
+  dimensions          = { QueueName = aws_sqs_queue.this.name }
+  statistic           = "Maximum"
+  period              = 60
+  evaluation_periods  = 1
+  threshold           = 300
+  comparison_operator = "GreaterThanThreshold"
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = var.alarm_actions
+}
