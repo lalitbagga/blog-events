@@ -22,6 +22,7 @@ resource "aws_sns_topic_subscription" "blog_events_subscription" {
   topic_arn = aws_sns_topic.blog_events.arn
   protocol  = "sqs"
   endpoint  = aws_sqs_queue.blog_events_queue.arn
+  raw_message_delivery = true
 }
 
 //SQS policy 
