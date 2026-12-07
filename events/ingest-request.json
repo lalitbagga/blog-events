@@ -1,0 +1,10 @@
+{
+  "type": "post.published",
+  "post": {
+    "slug": "ingest-test",
+    "title": "Ingest test post",
+    "url": "https://blog.lalitbagga.com/posts/ingest-test",
+    "summary": "Sent through the front door.",
+    "tags": ["aws"]
+  }
+}
