@@ -56,3 +56,29 @@ resource "aws_iam_role_policy" "notify" {
   role   = aws_iam_role.notify.id
   policy = data.aws_iam_policy_document.notify.json
 }
+
+# ── ingest (front door) ──────────────────────────────────────────────────────
+resource "aws_iam_role" "ingest" {
+  name               = "blog-events-ingest-role"
+  assume_role_policy = data.aws_iam_policy_document.lambda_assume.json
+}
+
+data "aws_iam_policy_document" "ingest" {
+  statement {
+    sid       = "WriteLogs"
+    actions   = ["logs:CreateLogStream", "logs:PutLogEvents"]
+    resources = ["${aws_cloudwatch_log_group.ingest.arn}:*"]
+  }
+
+  statement {
+    sid       = "PublishToBlogEventsOnly"
+    actions   = ["sns:Publish"]
+    resources = [aws_sns_topic.blog_events.arn]
+  }
+}
+
+resource "aws_iam_role_policy" "ingest" {
+  name   = "ingest"
+  role   = aws_iam_role.ingest.id
+  policy = data.aws_iam_policy_document.ingest.json
+}
