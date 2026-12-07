@@ -46,14 +46,19 @@ resource "aws_iam_role" "vercel_publisher" {
 
 data "aws_iam_policy_document" "vercel_publisher" {
   statement {
-    sid       = "CallPostEventsOnly"
-    actions   = ["execute-api:Invoke"]
-    resources = ["${aws_apigatewayv2_api.blog_events.execution_arn}/$default/POST/events"]
+    sid     = "CallBlogEventsRoutesOnly"
+    actions = ["execute-api:Invoke"]
+    resources = [
+      "${aws_apigatewayv2_api.blog_events.execution_arn}/$default/POST/events",
+      "${aws_apigatewayv2_api.blog_events.execution_arn}/$default/POST/subscribers",
+      "${aws_apigatewayv2_api.blog_events.execution_arn}/$default/POST/subscribers/confirm",
+      "${aws_apigatewayv2_api.blog_events.execution_arn}/$default/POST/subscribers/unsubscribe",
+    ]
   }
 }
 
 resource "aws_iam_role_policy" "vercel_publisher" {
-  name   = "invoke-post-events"
+  name   = "invoke-blog-events-routes"
   role   = aws_iam_role.vercel_publisher.id
   policy = data.aws_iam_policy_document.vercel_publisher.json
 }

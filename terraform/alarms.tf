@@ -5,8 +5,9 @@
 # Add each new Lambda (crosspost, email, subscribe) to this map.
 locals {
   alarmed_lambdas = {
-    ingest = aws_lambda_function.ingest.function_name
-    notify = aws_lambda_function.notify.function_name
+    ingest    = aws_lambda_function.ingest.function_name
+    notify    = aws_lambda_function.notify.function_name
+    subscribe = aws_lambda_function.subscribe.function_name
   }
 }
 
