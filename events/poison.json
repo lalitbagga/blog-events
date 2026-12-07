@@ -1,0 +1,5 @@
+{
+  "event_id": "post.published:poison:1",
+  "type": "post.published",
+  "post": "this is not an object, so the consumer must reject it"
+}

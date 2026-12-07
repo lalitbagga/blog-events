@@ -1,0 +1,15 @@
+{
+  "event_id": "post.published:sns-sqs-fan-out:1",
+  "type": "post.published",
+  "schema_version": 1,
+  "occurred_at": "2026-12-06T14:05:00Z",
+  "post": {
+    "slug": "sns-sqs-fan-out",
+    "revision": 1,
+    "title": "Building an SNS/SQS fan-out for my blog",
+    "url": "https://blog.lalitbagga.com/posts/sns-sqs-fan-out",
+    "content_url": "https://blog.lalitbagga.com/api/posts/sns-sqs-fan-out.md",
+    "summary": "One event, three independent consumers.",
+    "tags": ["aws", "sns", "sqs"]
+  }
+}
