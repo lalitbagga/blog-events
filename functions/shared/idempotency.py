@@ -11,7 +11,10 @@ import time
 
 from botocore.exceptions import ClientError
 
-LEASE_SECONDS = 300  # 5 minutes
+# Longer than the Lambda timeout (10 s), shorter than the SQS visibility
+# timeout (60 s): a crashed run's lease has expired by the time SQS retries,
+# so the retry does the work instead of failing with InProgress.
+LEASE_SECONDS = 30
 RECORD_TTL_SECONDS = 30 * 24 * 3600  # DynamoDB TTL cleans records up after 30 days
 
 

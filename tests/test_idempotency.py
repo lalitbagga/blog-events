@@ -84,6 +84,16 @@ def test_expired_lease_can_be_taken_over(store, clock):
     assert store.start("notify", "e1") is True
 
 
+def test_lease_expires_before_the_sqs_retry(store, clock):
+    # Lambda timeout 10 s < lease < SQS visibility timeout 60 s.
+    assert 10 < LEASE_SECONDS < 60
+
+    store.start("notify", "e1")  # first run dies without complete()
+    clock.now += 60  # SQS makes the message visible again
+
+    assert store.start("notify", "e1") is True
+
+
 def test_release_lets_the_retry_start_at_once(store):
     store.start("notify", "e1")
     store.release("notify", "e1")
