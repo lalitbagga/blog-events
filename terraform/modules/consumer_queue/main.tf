@@ -49,3 +49,20 @@ resource "aws_sns_topic_subscription" "this" {
   raw_message_delivery = true
   filter_policy        = var.filter_policy
 }
+
+# Fires when anything sits in the DLQ: a message failed all its tries.
+# Missing data (an idle queue sends no metrics) counts as "fine".
+resource "aws_cloudwatch_metric_alarm" "dlq_not_empty" {
+  alarm_name          = "blog-events-${var.name}-dlq-not-empty"
+  alarm_description   = "A message landed in ${aws_sqs_queue.dlq.name}. Read it, fix the cause, then redrive or delete."
+  namespace           = "AWS/SQS"
+  metric_name         = "ApproximateNumberOfMessagesVisible"
+  dimensions          = { QueueName = aws_sqs_queue.dlq.name }
+  statistic           = "Maximum"
+  period              = 60
+  evaluation_periods  = 1
+  threshold           = 0
+  comparison_operator = "GreaterThanThreshold"
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = var.alarm_actions
+}

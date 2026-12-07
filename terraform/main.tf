@@ -10,6 +10,8 @@ module "notify_queue" {
 
   # 6 x the notify Lambda timeout (10 s), as AWS recommends for SQS triggers.
   visibility_timeout_seconds = 60
+
+  alarm_actions = [aws_sns_topic.alerts.arn]
 }
 
 # Refactor into the module without destroying anything: tell Terraform the

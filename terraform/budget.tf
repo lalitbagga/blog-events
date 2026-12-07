@@ -1,10 +1,5 @@
 # Cost alarm for the whole AWS account (a budget can't see "just blog-events"
 # without cost-allocation tags). Emails you before a bug can run up a bill.
-variable "budget_email" {
-  type        = string
-  description = "Where budget alerts go. Set in terraform.tfvars (gitignored)."
-}
-
 variable "budget_limit_usd" {
   type        = string
   default     = "1"
@@ -24,7 +19,7 @@ resource "aws_budgets_budget" "monthly" {
     threshold                  = 80
     threshold_type             = "PERCENTAGE"
     notification_type          = "ACTUAL"
-    subscriber_email_addresses = [var.budget_email]
+    subscriber_email_addresses = [var.alert_email]
   }
 
   # Early warning when AWS predicts the month will pass the limit.
@@ -33,6 +28,6 @@ resource "aws_budgets_budget" "monthly" {
     threshold                  = 100
     threshold_type             = "PERCENTAGE"
     notification_type          = "FORECASTED"
-    subscriber_email_addresses = [var.budget_email]
+    subscriber_email_addresses = [var.alert_email]
   }
 }

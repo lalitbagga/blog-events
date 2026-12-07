@@ -25,3 +25,9 @@ variable "filter_policy" {
   type        = string
   default     = null
 }
+
+variable "alarm_actions" {
+  description = "ARNs notified (e.g. an SNS topic) when the DLQ is not empty."
+  type        = list(string)
+  default     = []
+}
