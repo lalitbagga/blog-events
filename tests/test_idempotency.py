@@ -1,7 +1,6 @@
 import pytest
 from botocore.exceptions import ClientError
-
-from shared.idempotency import InProgress, IdempotencyStore, LEASE_SECONDS
+from shared.idempotency import LEASE_SECONDS, IdempotencyStore, InProgress
 
 
 class FakeTable:

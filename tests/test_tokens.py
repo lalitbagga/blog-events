@@ -1,5 +1,4 @@
 import pytest
-
 from shared.tokens import ExpiredToken, InvalidToken, make_token, read_token
 
 SECRET = "test-secret"

@@ -1,9 +1,8 @@
 import json
 import os
 
-import pytest
-
 import handler
+import pytest
 from shared.idempotency import InProgress
 
 SAMPLE = os.path.join(os.path.dirname(__file__), "..", "events", "sample.json")

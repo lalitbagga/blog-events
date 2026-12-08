@@ -4,7 +4,6 @@ import os
 import sys
 
 import pytest
-
 from shared.tokens import make_token
 
 FUNCTIONS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "functions"))
