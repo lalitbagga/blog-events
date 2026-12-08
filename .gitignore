@@ -1,0 +1,19 @@
+# local-only notes (never publish)
+HANDOFF.md
+terraform/blog-events-plan.md
+
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+terraform/.build/
+
+# python
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+.DS_Store
+!*.tfvars.example
