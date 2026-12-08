@@ -2,9 +2,19 @@
 # Vercel gives the blog a signed identity token; AWS STS trades it for ~1 hour
 # of credentials, but only for the production project named below.
 
+variable "vercel_team_slug" {
+  type        = string
+  description = "Slug of the Vercel team that owns the producer project (the part after vercel.com/ in the dashboard URL)."
+}
+
+variable "vercel_project" {
+  type        = string
+  description = "Name of the Vercel project allowed to publish events. Only its production deployments can assume the role."
+}
+
 locals {
-  vercel_team_slug = "lbagga2xs-projects"
-  vercel_project   = "lalitbagga-blog"
+  vercel_team_slug = var.vercel_team_slug
+  vercel_project   = var.vercel_project
   vercel_issuer    = "oidc.vercel.com/${local.vercel_team_slug}"
 }
 
