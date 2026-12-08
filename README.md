@@ -40,8 +40,6 @@ What I have verified end to end on the real site:
 - **Security checks on that flow.** After unsubscribing, an old confirm link is rejected (400), so nobody can be re-subscribed by a stale link. A confirm token used on the unsubscribe route is rejected too: tokens are bound to one purpose.
 - **Alarms.** A poison message reached the dead-letter queue in about 5.5 minutes, the alarm fired, and it returned to OK once I deleted the message.
 
-I have no screenshots in the repo yet. The numbers above come from my own test runs, not from load testing, and the pipeline serves one low-traffic blog.
-
 ## Design decisions and trade-offs
 
 | Decision | Why | Trade-off |
